@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Verity Lens analyzes language for patterns associated with uncertainty, distancing, and possible deception." />
+    <title>Verity Lens — Language Signal Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Verity Lens home">
+        <span class="brand-mark"><span></span></span>
+        <span>VERITY<span class="brand-light">/LENS</span></span>
+      </a>
+      <div class="status"><span></span> Analysis engine ready</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span>01</span> LANGUAGE INTELLIGENCE</div>
+        <h1>Read between<br />the <em>lines.</em></h1>
+        <p>Examine a statement for linguistic patterns linked to uncertainty, distancing, over-persuasion, and cognitive load.</p>
+      </section>
+
+      <section class="workspace">
+        <article class="input-panel panel">
+          <div class="panel-head">
+            <div>
+              <span class="step">INPUT / 01</span>
+              <h2>Statement</h2>
+            </div>
+            <button id="sampleBtn" class="text-btn">Use example <span>↗</span></button>
+          </div>
+
+          <label class="sr-only" for="statement">Statement to analyze</label>
+          <textarea id="statement" maxlength="5000" placeholder="Paste a statement, interview response, email, or testimony here…" spellcheck="true"></textarea>
+          <div class="input-meta">
+            <span id="wordCount">0 words</span>
+            <span id="charCount">0 / 5,000</span>
+          </div>
+          <button id="analyzeBtn" class="analyze-btn">
+            <span>Analyze language</span>
+            <span class="arrow">→</span>
+          </button>
+          <div class="privacy"><span>◆</span> Your text is analyzed locally and never leaves this device.</div>
+        </article>
+
+        <aside class="how-panel panel">
+          <span class="step">METHOD / 02</span>
+          <h2>What we examine</h2>
+          <div class="method-list">
+            <div class="method"><span>01</span><div><h3>Distancing</h3><p>Reduced ownership and impersonal phrasing.</p></div></div>
+            <div class="method"><span>02</span><div><h3>Uncertainty</h3><p>Hedges, qualifiers, and memory gaps.</p></div></div>
+            <div class="method"><span>03</span><div><h3>Over-persuasion</h3><p>Emphatic claims that exceed the evidence.</p></div></div>
+            <div class="method"><span>04</span><div><h3>Cognitive load</h3><p>Complexity, repetition, and disrupted flow.</p></div></div>
+          </div>
+          <p class="caveat">Language alone cannot prove deception. Results are investigative cues, not a verdict.</p>
+        </aside>
+      </section>
+
+      <section id="results" class="results" hidden>
+        <div class="results-head">
+          <div><span class="step">ANALYSIS / 03</span><h2>Signal report</h2></div>
+          <button id="newBtn" class="text-btn">New analysis <span>↗</span></button>
+        </div>
+
+        <div class="result-grid">
+          <article class="score-card panel">
+            <div class="score-orbit">
+              <svg viewBox="0 0 180 180" aria-hidden="true">
+                <circle class="track" cx="90" cy="90" r="76"></circle>
+                <circle id="scoreRing" class="progress" cx="90" cy="90" r="76"></circle>
+              </svg>
+              <div class="score-value"><strong id="score">0</strong><span>/100</span></div>
+            </div>
+            <span class="score-label">LINGUISTIC RISK INDEX</span>
+            <h3 id="assessment">Low signal activity</h3>
+            <p id="summary">No strong clusters of noteworthy language signals were found.</p>
+          </article>
+
+          <article class="signals-card panel">
+            <div class="card-title"><h3>Signal breakdown</h3><span id="signalCount">0 signals</span></div>
+            <div id="signalBars" class="signal-bars"></div>
+          </article>
+
+          <article class="evidence-card panel">
+            <div class="card-title"><h3>Text evidence</h3><span>Highlighted phrases</span></div>
+            <div id="highlightedText" class="highlighted-text"></div>
+            <div class="legend"><span><i class="dot hedge"></i>Uncertainty</span><span><i class="dot distance"></i>Distancing</span><span><i class="dot emphasis"></i>Over-persuasion</span></div>
+          </article>
+
+          <article class="guidance-card panel">
+            <span class="step">NEXT STEP</span>
+            <h3>Questions worth asking</h3>
+            <ul id="questions"></ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer><span>VERITY/LENS</span><p>Pattern analysis for thoughtful investigation—not automated judgment.</p><span>v1.0</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
